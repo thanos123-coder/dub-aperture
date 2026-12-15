@@ -1,0 +1,118 @@
+{
+  "title": "A reviewer confirms the German address",
+  "note": "The reviewer confirms that D1 conveys the address. The German address leaves the worklist, while the German banner still needs translation and both Italian checks remain.",
+  "input": {
+    "releases": [
+      {
+        "release": "MX",
+        "language": "Spanish"
+      },
+      {
+        "release": "DE",
+        "language": "German"
+      },
+      {
+        "release": "IT",
+        "language": "Italian"
+      }
+    ],
+    "events": [
+      {
+        "event": "Address",
+        "detail": "The note gives the address as Pier 11.",
+        "omit": ""
+      },
+      {
+        "event": "Banner",
+        "detail": "The banner announces the last train.",
+        "omit": "IT"
+      }
+    ],
+    "evidence": [
+      {
+        "item": "M1",
+        "event": "Address",
+        "release": "MX",
+        "channel": "spoken",
+        "conveys": true
+      },
+      {
+        "item": "D1",
+        "event": "Address",
+        "release": "DE",
+        "channel": "embedded",
+        "conveys": true
+      },
+      {
+        "item": "I1",
+        "event": "Address",
+        "release": "IT",
+        "channel": "spoken",
+        "conveys": true
+      },
+      {
+        "item": "I2",
+        "event": "Address",
+        "release": "IT",
+        "channel": "overlay",
+        "conveys": true
+      },
+      {
+        "item": "I3",
+        "event": "Banner",
+        "release": "IT",
+        "channel": "overlay",
+        "conveys": false
+      },
+      {
+        "item": "M2",
+        "event": "Banner",
+        "release": "MX",
+        "channel": "embedded",
+        "conveys": true
+      }
+    ]
+  },
+  "table": "requests",
+  "expected": [
+    {
+      "release": "IT",
+      "language": "Italian",
+      "event": "Address",
+      "detail": "The note gives the address as Pier 11.",
+      "status": "Possible repetition",
+      "confirmed": 2,
+      "channels": "spoken | overlay",
+      "confirmedItems": "I1 | I2",
+      "unconfirmed": "",
+      "extraOverlay": false,
+      "action": "Check repetition"
+    },
+    {
+      "release": "DE",
+      "language": "German",
+      "event": "Banner",
+      "detail": "The banner announces the last train.",
+      "status": "Missing",
+      "confirmed": 0,
+      "channels": "",
+      "confirmedItems": "",
+      "unconfirmed": "",
+      "extraOverlay": false,
+      "action": "Request translation"
+    },
+    {
+      "release": "IT",
+      "language": "Italian",
+      "event": "Banner",
+      "detail": "The banner announces the last train.",
+      "status": "Excluded",
+      "confirmed": 0,
+      "channels": "",
+      "confirmedItems": "",
+      "unconfirmed": "I3",
+      "extraOverlay": true,
+      "action": "Review excluded overlay"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "dub-aperture",
+  "version": "0.2.0",
+  "description": "Compare intended story information against dialogue, embedded text and subtitle events for each dubbed release to flag omissions and repetitions.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "dub-aperture": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

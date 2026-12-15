@@ -1,0 +1,72 @@
+{
+  "releases": [
+    {
+      "release": "MX",
+      "language": "Spanish"
+    },
+    {
+      "release": "DE",
+      "language": "German"
+    },
+    {
+      "release": "IT",
+      "language": "Italian"
+    }
+  ],
+  "events": [
+    {
+      "event": "Address",
+      "detail": "The note gives the address as Pier 11.",
+      "omit": ""
+    },
+    {
+      "event": "Banner",
+      "detail": "The banner announces the last train.",
+      "omit": "IT"
+    }
+  ],
+  "evidence": [
+    {
+      "item": "M1",
+      "event": "Address",
+      "release": "MX",
+      "channel": "spoken",
+      "conveys": true
+    },
+    {
+      "item": "D1",
+      "event": "Address",
+      "release": "DE",
+      "channel": "embedded",
+      "conveys": false
+    },
+    {
+      "item": "I1",
+      "event": "Address",
+      "release": "IT",
+      "channel": "spoken",
+      "conveys": true
+    },
+    {
+      "item": "I2",
+      "event": "Address",
+      "release": "IT",
+      "channel": "overlay",
+      "conveys": true
+    },
+    {
+      "item": "I3",
+      "event": "Banner",
+      "release": "IT",
+      "channel": "overlay",
+      "conveys": false
+    },
+    {
+      "item": "M2",
+      "event": "Banner",
+      "release": "MX",
+      "channel": "embedded",
+      "conveys": true
+    }
+  ]
+}

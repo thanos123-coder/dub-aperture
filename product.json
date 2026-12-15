@@ -1,0 +1,34 @@
+{
+  "name": "Dub Aperture",
+  "slug": "dub-aperture",
+  "job": "Compare intended story information against dialogue, embedded text and subtitle events for each dubbed release to flag omissions and repetitions.",
+  "category": "Creative production",
+  "color": "#874129",
+  "tint": "#fbe9da",
+  "story": "As a localization producer, you have three dubbed editions of a mystery. A handwritten address appears in every picture. One dub says it aloud, another needs a translated overlay and the third has both. Decide which cue requests to send to each language team.",
+  "tables": {
+    "releases": "Each unique release names the delivery version and carries a language label. The release field cannot contain a pipe or leading or trailing whitespace.",
+    "events": "Each unique event describes one story fact in detail and lists excluded release identifiers in omit, separated by pipes. Leave omit blank when every release needs it.",
+    "evidence": "Each unique item links an event and release to channel spoken, embedded or overlay. Set conveys to true only after a reviewer confirms the meaning in that edition."
+  },
+  "method": "Expand every event across releases, up to 50,000 combinations. Group evidence by pair and count confirmed items. Separate missing coverage, single coverage, possible repetition and exclusions. Flag an extra overlay on excluded events. Preserve unconfirmed references for review.",
+  "handoff": "The producer checks coverage by edition and sends requests with supporting item identifiers to reviewers. Confirm an ambiguous spoken line and rerun before commissioning a replacement overlay.",
+  "limits": "A translation reviewer establishes equivalence. Repetition can be intentional, and this planning check cannot establish caption accessibility or exact timing.",
+  "checks": "A confirmed spoken line alone covers a required event. A matching overlay adds a repetition flag. Two unconfirmed items still leave a gap. An excluded event never requests a translation.",
+  "pilot": "Compare one scene with a bilingual review log. Measure unnecessary cue requests and uncovered story facts per release.",
+  "review": {
+    "change": "A release summary counts the required facts that would disappear if each channel failed.",
+    "guide": "Sort channelSummary by newlyMissing to prioritize replacement deliveries. Compare alreadyMissing with totalMissing before contacting the translator.",
+    "test": "Two overlays carrying the same Italian fact create one new gap when removed. The excluded banner stays outside the required total.",
+    "limit": "The three removal estimates are independent. Simultaneous failures can uncover additional facts."
+  },
+  "upgrade": {
+    "table": "channelLoss",
+    "title": "Check what each channel carries",
+    "guide": "Read each column beginning with “without” as a separate channel removal. A new gap means all confirmed evidence comes from one channel. Check the named items before switching tracks.",
+    "example": "The Italian Address survives loss of its overlay through I1. Losing spoken coverage leaves the Mexican Address unsupported.",
+    "change": "A release-level comparison identifies required facts that depend on one channel even when several items repeat them.",
+    "limit": "Unconfirmed evidence stays outside the simulation. The table cannot verify media playback or translation quality."
+  },
+  "tip": "Use the evidence log to count individual items when an identifier contains a pipe. Confirm that each item conveys the intended meaning before removing an overlay."
+}
